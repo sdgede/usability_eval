@@ -373,7 +373,13 @@
       state.heuristic.date = todayISO();
       state.sus.date = todayISO();
       saveState();
-      renderApp();
+      const appShell = document.getElementById('app-shell');
+    appShell.addEventListener('scroll', () => {
+      appShell.scrollTop = 0;
+      appShell.scrollLeft = 0;
+    });
+
+    renderApp();
     });
   }
 
@@ -677,7 +683,7 @@
                 >
                   📷 Tangkap Layar Prototype
                 </button>
-                <label class="h-8 px-3 text-xs font-medium rounded-md border border-slate-300 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 inline-flex items-center cursor-pointer">
+                <label class="relative overflow-hidden h-8 px-3 text-xs font-medium rounded-md border border-slate-300 dark:border-slate-700 bg-slate-50 hover:bg-slate-100 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 inline-flex items-center cursor-pointer">
                   📎 Upload Gambar
                   <input type="file" id="file-upload-evidence" accept="image/*" class="sr-only" />
                 </label>
@@ -936,12 +942,15 @@
 
   // ---------- Render SUS ----------
   function renderSusQuestions() {
+    const scrollBody = document.getElementById('form-scroll-body');
+    const prevScrollTop = scrollBody ? scrollBody.scrollTop : 0;
     const container = document.getElementById('sus-questions');
+
     container.innerHTML = SUS_STATEMENTS.map((stmt, idx) => {
       const val = state.sus.answers[idx];
       const answered = val !== null;
       return `
-        <div id="sus-card-${idx}" class="p-3.5 rounded-lg border transition-colors ${answered ? 'border-emerald-300/80 dark:border-emerald-800/70 bg-white dark:bg-slate-950' : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950'} space-y-3">
+        <div id="sus-card-${idx}" class="relative p-3.5 rounded-lg border transition-colors ${answered ? 'border-emerald-300/80 dark:border-emerald-800/70 bg-white dark:bg-slate-950' : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950'} space-y-3">
           <div class="flex items-start justify-between gap-2">
             <p class="text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-100 leading-snug">
               <span class="font-semibold text-slate-500 dark:text-slate-400 mr-1">${idx + 1}.</span>${escapeHtml(stmt)}
@@ -949,17 +958,21 @@
             ${answered ? '<span class="shrink-0 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">✓</span>' : ''}
           </div>
 
-          <div class="grid grid-cols-5 gap-1.5">
+          <div class="grid grid-cols-5 gap-1.5" role="radiogroup" aria-label="Pernyataan ${idx + 1}">
             ${LIKERT_LABELS.map((opt) => {
               const checked = val === opt.val;
               return `
-                <label class="cursor-pointer">
-                  <input type="radio" name="sus-q-${idx}" value="${opt.val}" data-idx="${idx}" class="sus-radio sr-only" ${checked ? 'checked' : ''} />
-                  <div class="py-2 px-1 rounded-md border text-center transition-colors ${checked ? 'bg-[#438EB9] text-white border-[#438EB9]' : 'bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-slate-400'}">
-                    <span class="block text-xs font-bold">${opt.val}</span>
-                    <span class="block text-[10px] opacity-85 truncate">${opt.short}</span>
-                  </div>
-                </label>
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked="${checked}"
+                  data-idx="${idx}"
+                  data-val="${opt.val}"
+                  class="sus-opt-btn py-2 px-1 rounded-md border text-center transition-colors focus:outline-none ${checked ? 'bg-[#438EB9] text-white border-[#438EB9]' : 'bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-slate-400'}"
+                >
+                  <span class="block text-xs font-bold">${opt.val}</span>
+                  <span class="block text-[10px] opacity-85 truncate">${opt.short}</span>
+                </button>
               `;
             }).join('')}
           </div>
@@ -972,13 +985,18 @@
         </div>
       `;
     }).join('');
+
+    if (scrollBody) {
+      scrollBody.scrollTop = prevScrollTop;
+    }
   }
 
   function bindSusEvents() {
-    document.getElementById('sus-questions').addEventListener('change', (e) => {
-      if (!e.target.classList.contains('sus-radio')) return;
-      const idx = Number(e.target.dataset.idx);
-      state.sus.answers[idx] = Number(e.target.value);
+    document.getElementById('sus-questions').addEventListener('click', (e) => {
+      const btn = e.target.closest('.sus-opt-btn');
+      if (!btn) return;
+      const idx = Number(btn.dataset.idx);
+      state.sus.answers[idx] = Number(btn.dataset.val);
       saveState();
       renderSusQuestions();
       renderProgressHeader();
@@ -1782,7 +1800,13 @@
         document.getElementById('intro-name').value = '';
         document.getElementById('intro-nim').value = '';
         document.getElementById('intro-group').value = '';
-        renderApp();
+        const appShell = document.getElementById('app-shell');
+    appShell.addEventListener('scroll', () => {
+      appShell.scrollTop = 0;
+      appShell.scrollLeft = 0;
+    });
+
+    renderApp();
       }
     });
   }
@@ -1836,6 +1860,12 @@
       } else if (e.target.closest('#btn-new-tester')) {
         confirmResetToNewTester();
       }
+    });
+
+    const appShell = document.getElementById('app-shell');
+    appShell.addEventListener('scroll', () => {
+      appShell.scrollTop = 0;
+      appShell.scrollLeft = 0;
     });
 
     renderApp();

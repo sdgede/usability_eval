@@ -11,6 +11,8 @@ body.swal2-height-auto {
 
 #app-shell {
   height: 100dvh;
+  overflow: hidden;
+  overflow: clip;
 }
 
 /* Print styles for official form output */
