@@ -1,0 +1,50 @@
+/* Prevent SweetAlert2 height-auto from breaking full-viewport split layout */
+html.workspace-locked,
+html.workspace-locked body {
+  overflow: hidden !important;
+  height: 100% !important;
+}
+
+body.swal2-height-auto {
+  height: 100% !important;
+}
+
+#app-shell {
+  height: 100dvh;
+}
+
+/* Print styles for official form output */
+@page {
+  size: A4 portrait;
+  margin: 14mm;
+}
+
+@media print {
+  html, body {
+    height: auto !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+
+  th, td {
+    border: 1px solid #1e293b;
+    padding: 6px 8px;
+    vertical-align: top;
+    text-align: left;
+  }
+
+  th {
+    background-color: #f1f5f9 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  tr {
+    break-inside: avoid;
+  }
+}
