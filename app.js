@@ -4,7 +4,7 @@
   // Konfigurasi identitas aplikasi & penerima WhatsApp
   const APP_CONFIG = {
     appName: 'Website LSP Keuangan Jagadhita Nusantara (LSP KJN)',
-    designerGroup: 'Kelompok Perancang LSP KJN',
+    designerGroup: 'Kelompok 4',
     waNumber: '6282147836034'
   };
 
